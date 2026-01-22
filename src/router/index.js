@@ -2,6 +2,8 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/Homeviews.vue'
 import CreateTaskView from '../views/CreateTaskView.vue'
 import EditTaskView from '../views/EditTaskView.vue'
+import StatsView from '../views/StatsView.vue'
+import SettingsView from '../views/SettingsView.vue'
 
 const routes = [
   {
@@ -18,6 +20,16 @@ const routes = [
     path: '/edit/:id',
     name: 'edit-task',
     component: EditTaskView
+  },
+  {
+    path: '/stats',
+    name: 'stats',
+    component: StatsView
+  },
+  {
+    path: '/settings',
+    name: 'settings',
+    component: SettingsView
   }
 ]
 

@@ -1,24 +1,31 @@
 <template>
   <form @submit.prevent="handleSubmit" class="task-form">
-    <div class="form-group">
-      <input 
-        v-model="title" 
-        type="text" 
-        placeholder="Task title..." 
-        required 
-        class="form-input"
-      />
+    <div class="form-body">
+      <div class="input-group">
+        <label>Task Title</label>
+        <input 
+          v-model="title" 
+          type="text" 
+          placeholder="e.g. Finish the design" 
+          required 
+          class="jewel-input"
+        />
+      </div>
+      <div class="input-group">
+        <label>Extra Details</label>
+        <textarea 
+          v-model="description" 
+          placeholder="Add more information if needed..." 
+          class="jewel-input"
+        ></textarea>
+      </div>
     </div>
-    <div class="form-group">
-      <textarea 
-        v-model="description" 
-        placeholder="Description (optional)" 
-        class="form-textarea"
-      ></textarea>
+    
+    <div class="form-actions">
+      <button type="submit" class="jewel-btn" :disabled="!title.trim()">
+        {{ isEditing ? 'Update Task Now' : 'Save Task' }}
+      </button>
     </div>
-    <button type="submit" class="submit-btn">
-      {{ isEditing ? 'Update Task' : 'Add Task' }}
-    </button>
   </form>
 </template>
 
@@ -26,14 +33,8 @@
 import { ref, watch } from 'vue'
 
 const props = defineProps({
-  initialTask: {
-    type: Object,
-    default: null
-  },
-  isEditing: {
-    type: Boolean,
-    default: false
-  }
+  initialTask: { type: Object, default: null },
+  isEditing: { type: Boolean, default: false }
 })
 
 const emit = defineEmits(['submit'])
@@ -41,7 +42,6 @@ const emit = defineEmits(['submit'])
 const title = ref('')
 const description = ref('')
 
-// Pre-fill if editing
 watch(() => props.initialTask, (newVal) => {
   if (newVal) {
     title.value = newVal.title
@@ -56,13 +56,11 @@ function handleSubmit() {
     title: title.value,
     description: description.value,
     is_completed: props.initialTask?.is_completed || false,
-    id: props.initialTask?.id || Date.now()
+    id: props.initialTask?.id
   })
 
-  if (!props.isEditing) {
-    title.value = ''
-    description.value = ''
-  }
+  title.value = ''
+  description.value = ''
 }
 </script>
 
@@ -70,52 +68,75 @@ function handleSubmit() {
 .task-form {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  gap: 2.5rem;
 }
 
-.form-input, .form-textarea {
+.form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--text-title); /* Black */
+  letter-spacing: 0.05em;
+}
+
+.jewel-input {
   width: 100%;
-  padding: 0.8rem;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: border-color 0.3s;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #000;
+  transition: all 0.3s;
 }
 
-.form-input:focus, .form-textarea:focus {
+.jewel-input:focus {
   outline: none;
-  border-color: #6366f1;
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.1);
 }
 
-.form-textarea {
-  min-height: 100px;
+textarea.jewel-input {
+  min-height: 160px;
   resize: vertical;
 }
 
-.submit-btn {
-  padding: 0.8rem;
-  background: #6366f1;
+.jewel-btn {
+  width: 100%;
+  padding: 1.25rem;
+  background: var(--primary);
   color: white;
   border: none;
-  border-radius: 8px;
-  font-weight: 600;
+  border-radius: var(--radius-md);
+  font-weight: 900;
+  font-size: 1.1rem;
   cursor: pointer;
-  transition: transform 0.2s, background 0.2s;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s;
 }
 
-.submit-btn:hover {
-  background: #4f46e5;
-  transform: translateY(-2px);
+.jewel-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  background: var(--primary-hover);
+  box-shadow: var(--shadow-lg);
 }
 
-.submit-btn:active {
-  transform: translateY(0);
+.jewel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 </style>

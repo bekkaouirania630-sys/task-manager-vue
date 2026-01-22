@@ -1,112 +1,136 @@
 <template>
-  <div class="task-item" :class="{ 'is-completed': task.is_completed }">
-    <div class="task-content">
-      <input 
-        type="checkbox" 
-        :checked="task.is_completed" 
-        @change="$emit('toggle', task.id)"
-        class="task-checkbox"
-      />
-      <div class="task-text">
-        <h3 class="task-title">{{ task.title }}</h3>
-        <p v-if="task.description" class="task-description">{{ task.description }}</p>
+  <div class="task-card glass-white" :class="{ 'completed': task.is_completed }">
+    <div class="card-header">
+      <div class="checkbox-wrapper" @click="$emit('toggle', task.id)">
+        <div class="custom-checkbox">
+          <span v-if="task.is_completed">✓</span>
+        </div>
+      </div>
+      <div class="content">
+        <h3 class="title">{{ task.title }}</h3>
+        <p v-if="task.description" class="desc">{{ task.description }}</p>
       </div>
     </div>
-    <div class="task-actions">
-      <button @click="$emit('edit', task)" class="action-btn edit-btn">Edit</button>
-      <button @click="$emit('delete', task.id)" class="action-btn delete-btn">Delete</button>
+    
+    <div class="card-footer">
+      <div class="badge" :class="task.is_completed ? 'success' : 'pending'">
+        {{ task.is_completed ? 'Finished' : 'Waiting' }}
+      </div>
+      <div class="actions">
+        <button class="icon-btn edit" @click="$emit('edit', task)" title="Edit">✏️</button>
+        <button class="icon-btn delete" @click="$emit('delete', task.id)" title="Delete">🗑️</button>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
 defineProps({
-  task: {
-    type: Object,
-    required: true
-  }
+  task: { type: Object, required: true }
 })
-
 defineEmits(['toggle', 'edit', 'delete'])
 </script>
 
 <style scoped>
-.task-item {
+.task-card {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.task-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6);
+}
+
+.task-card.completed {
+  border-left: 10px solid var(--accent);
+}
+
+.card-header {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.custom-checkbox {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #cbd5e1;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: white;
+  flex-shrink: 0;
+}
+
+.completed .custom-checkbox {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.title {
+  color: var(--text-title);
+  font-size: 1.35rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.completed .title {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.desc {
+  color: var(--text-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.card-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem;
-  background: white;
-  border-radius: 10px;
-  margin-bottom: 0.8rem;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-  transition: all 0.3s ease;
-  border-left: 4px solid #6366f1;
 }
 
-.task-item.is-completed {
-  opacity: 0.6;
-  border-left-color: #10b981;
+.badge {
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 0.5rem 1.25rem;
+  border-radius: 30px;
+  letter-spacing: 0.05em;
 }
 
-.task-item.is-completed .task-title {
-  text-decoration: line-through;
-}
+.badge.pending { background: #fee2e2; color: #b91c1c; }
+.badge.success { background: #dcfce7; color: #166534; }
 
-.task-content {
+.actions {
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
-.task-checkbox {
-  width: 20px;
-  height: 20px;
+.icon-btn {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 0.75rem;
+  border-radius: 12px;
   cursor: pointer;
-}
-
-.task-title {
-  margin: 0;
   font-size: 1.1rem;
-  color: #1f2937;
+  transition: all 0.2s;
 }
 
-.task-description {
-  margin: 0.2rem 0 0 0;
-  font-size: 0.9rem;
-  color: #6b7280;
+.icon-btn:hover {
+  background: #e2e8f0;
+  transform: scale(1.1);
 }
 
-.task-actions {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.action-btn {
-  padding: 0.4rem 0.8rem;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 500;
-  transition: background 0.2s;
-}
-
-.edit-btn {
-  background: #f3f4f6;
-  color: #374151;
-}
-
-.edit-btn:hover {
-  background: #e5e7eb;
-}
-
-.delete-btn {
+.icon-btn.delete:hover {
   background: #fee2e2;
-  color: #ef4444;
-}
-
-.delete-btn:hover {
-  background: #fecaca;
+  border-color: #fecaca;
 }
 </style>

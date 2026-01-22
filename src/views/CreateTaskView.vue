@@ -1,47 +1,70 @@
 <template>
-  <div class="container">
-    <header class="header">
-      <h1>Create New Task</h1>
-      <router-link to="/" class="back-link">Back to List</router-link>
+  <div class="page-container narrow">
+    <header class="view-header">
+      <div>
+        <h1 class="view-title">Create Task</h1>
+        <p class="view-subtitle">Add a new item to your orbit</p>
+      </div>
+      <router-link to="/" class="back-link glass">
+        Cancel
+      </router-link>
     </header>
 
-    <TaskForm @submit="handleAddTask" />
+    <div class="form-wrapper glass">
+      <div class="form-glow"></div>
+      <TaskForm @submit="handleAddTask" />
+    </div>
   </div>
 </template>
 
 <script setup>
 import { useRouter } from 'vue-router'
+import { useTasks } from '../composables/useTasks'
 import TaskForm from '../components/TaskForm.vue'
 
 const router = useRouter()
+const { addTask } = useTasks()
 
 function handleAddTask(task) {
-  const tasks = JSON.parse(localStorage.getItem('tasks')) || []
-  tasks.push(task)
-  localStorage.setItem('tasks', JSON.stringify(tasks))
+  addTask(task)
   router.push('/')
 }
 </script>
 
 <style scoped>
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-}
-
-h1 {
-  margin: 0;
-}
+.narrow { max-width: 850px; }
 
 .back-link {
-  color: #6366f1;
+  color: var(--text-muted);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  transition: all 0.3s;
+  border: 1px solid var(--border-color);
 }
 
 .back-link:hover {
-  text-decoration: underline;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.form-wrapper {
+  padding: 3.5rem;
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.form-glow {
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.07) 0%, transparent 70%);
+  pointer-events: none;
 }
 </style>
